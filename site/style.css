@@ -171,3 +171,6 @@ table.rates caption { caption-side: bottom; text-align: left; color: var(--muted
 #curve { margin-bottom: 10px; }
 .chart .alarm-line { stroke-width: 2.5; }
 @media (max-width: 420px) { .curve-status { grid-template-columns: 1fr; } }
+.ok-box { background: var(--surface); border: 1px solid var(--ok); color: var(--text-2); border-radius: var(--radius); padding: 8px 14px; margin-bottom: 14px; font-size: 14px; }
+.ok-box b { color: var(--ok); }
+#curve-announce .alarm-box, #curve-announce .ok-box { margin-bottom: 12px; }

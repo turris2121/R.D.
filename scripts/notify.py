@@ -90,10 +90,6 @@ def build() -> str:
     lines += ["", "<b>3) Tasa actual</b>  🇲🇽 vs 🇺🇸"]
     for t in D["tasa_actual"]:
         lines.append(f"{t['label']}: <b>{val(t['mx'])}</b> vs <b>{val(t['us'])}</b>")
-    for c in ("MX", "US"):
-        X = (D.get("curve") or {}).get(c)
-        if X:
-            lines.append(f"{FLAG[c]} Curva {SHAPE[X['shape']]} (10a − 3m {X['spread_10y_3m']:+.2f})")
 
     fx, efx = D.get("fx"), D.get("election_fx")
     lines += ["", "<b>4) Probabilidad tipo de cambio</b>"]
@@ -106,6 +102,13 @@ def build() -> str:
                          f"movimiento ≥5% {w['p_big5']:.0%} (normal {w['p_big5_normal']:.0%}); "
                          f"dólar ↑3% {w['p_weaker3']:.0%}, ↓3% {w['p_stronger3']:.0%}; "
                          f"mercado ${x['forward']:.2f}")
+    lines += ["", "<b>5) Curva de tasas</b>"]
+    for c in ("MX", "US"):
+        X = (D.get("curve") or {}).get(c)
+        if X:
+            lines.append(f"{'🚨 ' if X['alarms'] else ''}{FLAG[c]} Curva {SHAPE[X['shape']]} (10a − 3m {X['spread_10y_3m']:+.2f})")
+    if D.get("curve") and not curve_alarm_lines():
+        lines.append("Sin alertas")
     if D["warnings"]:
         lines += ["", "⚠️ " + "\n⚠️ ".join(e(w) for w in D["warnings"][:6])]
     url = os.environ.get("DASHBOARD_URL")
@@ -130,7 +133,7 @@ def main() -> int:
         msg = "\n".join([f"<b>Visión del futuro · alarma de curva</b>", ""] + new)
         url = os.environ.get("DASHBOARD_URL")
         if url:
-            msg += f'\n\n<a href="{html.escape(url, quote=False)}#s3">Ver la curva</a>'
+            msg += f'\n\n<a href="{html.escape(url, quote=False)}#s5">Ver la curva</a>'
     else:
         msg = build()
     if "--dry-run" in sys.argv:

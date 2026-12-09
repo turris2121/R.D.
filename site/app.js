@@ -118,10 +118,14 @@ function renderCurve(D) {
     X.alarms.includes("inverted") ? `10 años − ${X.short_label}: <b>${sp(X.spread_10y_3m)}</b>` : "",
     X.alarms.includes("humped") ? `pico en ${X.peak_label}, <b>${X.hump_pp.toFixed(2)}</b> arriba de los extremos` : "",
   ].filter(Boolean).join(" · ");
-  $("curve-alert").innerHTML = alarmed.length ? `<div class="alarm-box" role="alert">
-      <b>🚨 Alarma de curva de tasas</b>
-      <ul>${alarmed.map((k) => `<li>${k.flag} ${k.name}: curva <b>${SHAPE[k.X.shape].t.toLowerCase()}</b> desde ${short(k.X.since)} (${why(k.X)}). <a href="#s3">Ver curva</a></li>`).join("")}</ul>
-    </div>` : "";
+  const list = `<ul>${alarmed.map((k) => `<li>${k.flag} ${k.name}: curva <b>${SHAPE[k.X.shape].t.toLowerCase()}</b> desde ${short(k.X.since)} (${why(k.X)})</li>`).join("")}</ul>`;
+  const n = alarmed.length;
+  $("curve-alert").innerHTML = n
+    ? `<div class="alarm-box" role="alert"><b>🚨 ${n} alerta${n > 1 ? "s" : ""} de curva de tasas</b>${list.replace(/<\/li>/g, ' · <a href="#s5">Ver curva</a></li>')}</div>`
+    : `<div class="ok-box" role="status">✓ Sin alertas: ninguna curva de tasas está invertida ni jorobada. <a href="#s5">Ver curva</a></div>`;
+  $("curve-announce").innerHTML = n
+    ? `<div class="alarm-box"><b>🚨 Hay ${n} alerta${n > 1 ? "s" : ""}</b>${list}</div>`
+    : `<div class="ok-box">✓ <b>Sin alertas.</b> Ni la curva de México ni la de EE. UU. está invertida o jorobada.</div>`;
   $("curve-status").innerHTML = items.map((k) => {
     const X = k.X, on = X.alarms.length > 0;
     return `<div class="cstat ${on ? "on" : ""}">

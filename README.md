@@ -4,8 +4,9 @@ Tablero que se actualiza solo y compara las tasas de interés de Estados Unidos 
 
 1. **Posible fecha de cambio:** la próxima decisión de la Fed (FOMC) y de Banxico, con el resultado más probable y la última decisión. Incluye el calendario completo de reuniones, con las decisiones pasadas marcadas como baja / se mantiene / sube.
 2. **Posibilidad de cambio de tasa:** probabilidad de que cada banco baje, mantenga o suba su tasa en la próxima reunión, estimada con los rendimientos de T-bills y CETES.
-3. **Tasa actual:** México vs EE. UU. a 1 mes, 3 meses, 6 meses, 1 año, 2 años (CETES vs T-bills y Treasuries), 5 y 10 años (Bono M vs Treasury). Incluye la gráfica de la curva actual de cada país y una **alarma** si está invertida (10 años por debajo de 3 meses) o jorobada (plazos medios más altos que los extremos). La alarma aparece arriba de la página y se envía por Telegram el día que aparece. Umbrales en `config.json → curve`.
+3. **Tasa actual:** México vs EE. UU. a 1 mes, 3 meses, 6 meses, 1 año, 2 años (CETES vs T-bills y Treasuries), 5 y 10 años (Bono M vs Treasury).
 4. **Probabilidad tipo de cambio:** el FIX de hoy y, para cada elección próxima, la probabilidad de un movimiento grande del peso en la semana de la elección, medida con la historia del FIX desde 2014. También muestra las probabilidades a 1, 3, 6 y 12 meses.
+5. **Curva de tasas:** la curva actual de México y de EE. UU. (1 mes a 10 años) y un aviso de si hay alertas: **invertida** (10 años por debajo de 3 meses) o **jorobada** (plazos medios más altos que los extremos). Las alertas también se muestran hasta arriba de la página y se envían por Telegram el día que aparecen. Umbrales en `config.json → curve`.
 
 Además: historial de las tasas de referencia (gráfica de 3 años), otras tasas de corto plazo y una explicación de los cálculos.
 
