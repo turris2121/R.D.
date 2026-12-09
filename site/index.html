@@ -18,6 +18,7 @@
     <p class="updated" id="updated">Cargando…</p>
   </header>
 
+  <div id="curve-alert"></div>
   <div id="warnings"></div>
 
   <section class="sec" id="s1">
@@ -37,6 +38,9 @@
 
   <section class="sec" id="s3">
     <h2><span class="n">3</span>Tasa actual</h2>
+    <div class="curve-status" id="curve-status"></div>
+    <div class="legend" id="curve-legend"></div>
+    <div class="chart" id="curve"></div>
     <table class="rates" id="tasa"></table>
   </section>
 
@@ -68,6 +72,7 @@
       <li><b>Fechas.</b> Las reuniones de la Fed salen de <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">federalreserve.gov</a> y las de Banxico de su <a href="https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html">calendario oficial</a>. Las decisiones pasadas comparan la tasa del día anterior con la de 5 días después.</li>
       <li><b>Posibilidad de cambio de tasa.</b> Si un banco mueve 0.25 en una reunión que está a k días, el promedio de la tasa durante la vida de un bono de h días cambia 0.25 × (h−k)/h. Así, el rendimiento del bono menos su diferencial usual indica el movimiento esperado. El diferencial usual es la mediana de los últimos 2 años contra la tasa que realmente estuvo vigente. «Señal clara» significa que los plazos más largos coinciden y el movimiento supera el ruido normal.</li>
       <li><b>Tasa actual.</b> México: CETES (28 a 728 días) y Bono M (5 y 10 años) de las subastas de Banxico. EE. UU.: T-bills y Treasuries del Departamento del Tesoro.</li>
+      <li><b>Forma de la curva.</b> <i>Invertida</i>: el bono a 10 años rinde menos que el de 3 meses; históricamente ha antecedido a las recesiones. <i>Parcialmente invertida</i>: 10 años por debajo de 2 años, pero no de 3 meses. <i>Jorobada</i>: el rendimiento más alto entre 6 meses y 5 años supera en 0.10 o más tanto al corto plazo (1 y 3 meses) como al de 10 años; suele indicar que el mercado espera bajas de tasa después de un periodo alto. <i>Plana</i>: 10 años y 3 meses a menos de 0.25. Invertida y jorobada activan la alarma; los umbrales están en <code>config.json → curve</code>. En la gráfica, el eje horizontal no está a escala de tiempo: cada plazo ocupa el mismo espacio.</li>
       <li><b>Tipo de cambio y elecciones.</b> *«Semana de la elección» = de 5 días antes a 10 días después. Con el FIX desde 2014 se mide cuánto se movió el peso entre 5 días antes y 10 días después de cada elección pasada, y se compara con 15 días normales. Son pocas elecciones (4 en México, 5 en EE. UU.), así que es una guía, no un pronóstico. El tipo de cambio esperado a la fecha de la elección es el forward (FIX ajustado por la diferencia de tasas); históricamente el peso suele quedar mejor que el forward.</li>
       <li><b>Fuentes.</b> <a href="https://www.banxico.org.mx/SieAPIRest/service/v1/">Banxico SIE</a>, <a href="https://markets.newyorkfed.org/static/docs/markets-api.html">Fed de Nueva York</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates">Tesoro de EE. UU.</a> y <a href="https://fred.stlouisfed.org">FRED</a> como respaldo.</li>
     </ul>

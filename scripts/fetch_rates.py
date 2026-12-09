@@ -574,6 +574,73 @@ def pair(label, us_key, mx_key, us, mx, us_name, mx_name):
 
 
 # --------------------------------------------------------------------------- #
+# --- yield curve shape ----------------------------------------------------------
+TENOR_YEARS = {"1 mes": 1 / 12, "3 meses": 0.25, "6 meses": 0.5, "1 año": 1, "2 años": 2,
+               "5 años": 5, "10 años": 10}
+
+
+def curve_shape(tasa: list[dict], side: str, cfg: dict) -> dict | None:
+    """Classify one country's curve as normal, flat, inverted or humped.
+
+    inverted: 10-year yield below the 3-month yield (the classic recession signal).
+    partly inverted: 10y above 3m but below 2y.
+    humped: the highest yield between 6 months and 5 years sits at least
+            `hump_pp` above BOTH the short end (max of 1m/3m) and the 10-year.
+    flat: |10y - 3m| below `flat_pp` and no hump.
+    """
+    pts = [(TENOR_YEARS[t["label"]], t["label"], t[side]["value"], t[side]["date"])
+           for t in tasa if t.get(side) and t["label"] in TENOR_YEARS]
+    by = {lbl: v for _, lbl, v, _ in pts}
+    if "10 años" not in by or not ("3 meses" in by or "1 mes" in by):
+        return None
+    short_lbl = "3 meses" if "3 meses" in by else "1 mes"
+    long_ = by["10 años"]
+    short = max(by.get(k) for k in ("1 mes", "3 meses") if k in by)
+    s10_3m = long_ - by[short_lbl]
+    s10_2y = long_ - by["2 años"] if "2 años" in by else None
+    mid = [(lbl, v) for yrs, lbl, v, _ in pts if 0.5 <= yrs <= 5]
+    peak_lbl, peak = max(mid, key=lambda x: x[1]) if mid else (None, None)
+    hump = round(peak - max(short, long_), 2) if mid else None
+
+    inverted = s10_3m < -cfg["invert_tol_pp"]
+    partly = (not inverted) and s10_2y is not None and s10_2y < -cfg["invert_tol_pp"]
+    humped = hump is not None and hump >= cfg["hump_pp"]
+    flat = abs(s10_3m) < cfg["flat_pp"] and not humped
+    shape = ("inverted_humped" if inverted and humped else "inverted" if inverted else
+             "humped" if humped else "partly_inverted" if partly else "flat" if flat else "normal")
+    alarms = [a for a, on in (("inverted", inverted), ("humped", humped)) if on]
+    return {
+        "shape": shape,
+        "alarms": alarms,
+        "spread_10y_3m": round(s10_3m, 2),
+        "spread_10y_2y": None if s10_2y is None else round(s10_2y, 2),
+        "short_label": short_lbl,
+        "peak_label": peak_lbl,
+        "hump_pp": hump,
+        "points": [{"label": lbl, "years": round(yrs, 4), "value": v, "date": d} for yrs, lbl, v, d in pts],
+    }
+
+
+def curve_block(tasa: list[dict]) -> dict:
+    cfg = {"invert_tol_pp": 0.0, "hump_pp": 0.10, "flat_pp": 0.25, **CONFIG.get("curve", {})}
+    cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
+    prev = {}
+    try:
+        prev = json.loads((OUT / "rates.json").read_text()).get("curve", {})
+    except (OSError, ValueError):
+        pass
+    out = {"thresholds": cfg}
+    for country, side in (("MX", "mx"), ("US", "us")):
+        c = curve_shape(tasa, side, cfg)
+        if c:
+            before = set((prev.get(country) or {}).get("alarms", []))
+            c["new_alarms"] = [a for a in c["alarms"] if a not in before]
+            c["since"] = ((prev.get(country) or {}).get("since") if c["shape"] == (prev.get(country) or {}).get("shape")
+                          else None) or TODAY.isoformat()
+        out[country] = c
+    return out
+
+
 def main() -> int:
     fred, fred_at = cached("us", fetch_us)
     bmx, bmx_at = cached("banxico", fetch_banxico)
@@ -698,6 +765,7 @@ def main() -> int:
         },
         "investments": rows,
         "tasa_actual": tasa,
+        "curve": curve_block(tasa),
         "fx": fx,
         "election_fx": efx,
         "elections": elections,

@@ -16,6 +16,9 @@
   --hike: #eb6834;
   --warn: #b26b00;
   --warn-bg: #fbf3e4;
+  --alarm: #c8302c;
+  --alarm-bg: #fcebea;
+  --ok: #2e7d4f;
   --radius: 10px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -25,7 +28,7 @@
     --bg: #121211; --surface: #1a1a19; --surface-2: #242422; --border: #33332f; --grid: #2a2a27;
     --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e86; --accent: #3987e5;
     --us: #3987e5; --mx: #d95926; --cut: #3987e5; --hold: #5a5954; --hike: #d95926;
-    --warn: #e0a040; --warn-bg: #2a2214;
+    --warn: #e0a040; --warn-bg: #2a2214; --alarm: #ef5b55; --alarm-bg: #2e1817; --ok: #5cb57e;
   }
 }
 :root[data-theme="dark"] {
@@ -33,7 +36,7 @@
   --bg: #121211; --surface: #1a1a19; --surface-2: #242422; --border: #33332f; --grid: #2a2a27;
   --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e86; --accent: #3987e5;
   --us: #3987e5; --mx: #d95926; --cut: #3987e5; --hold: #5a5954; --hike: #d95926;
-  --warn: #e0a040; --warn-bg: #2a2214;
+  --warn: #e0a040; --warn-bg: #2a2214; --alarm: #ef5b55; --alarm-bg: #2e1817; --ok: #5cb57e;
 }
 
 * { box-sizing: border-box; }
@@ -151,3 +154,20 @@ table.rates caption { caption-side: bottom; text-align: left; color: var(--muted
 .tiles3 span { font-size: 12px; color: var(--text-2); line-height: 1.25; }
 .tiles3 em { font-style: normal; font-size: 11px; color: var(--muted); margin-top: 2px; }
 .fwdline { margin: 6px 0 0; }
+
+.alarm-box { background: var(--alarm-bg); border: 1.5px solid var(--alarm); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+.alarm-box > b { color: var(--alarm); }
+.alarm-box ul { margin: 4px 0 0; padding-left: 18px; }
+.curve-status { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.cstat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.cstat.on { border-color: var(--alarm); background: var(--alarm-bg); }
+.cstat .who { font-size: 15px; }
+.cspreads { margin-top: 4px; color: var(--text-2); }
+.cspreads b { color: var(--text); font-variant-numeric: tabular-nums; }
+.shape-chip { font-size: 12px; font-weight: 650; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); white-space: nowrap; }
+.shape-chip.ok { color: var(--ok); }
+.shape-chip.meh { color: var(--warn); }
+.shape-chip.alarm { background: var(--alarm); color: #fff; }
+#curve { margin-bottom: 10px; }
+.chart .alarm-line { stroke-width: 2.5; }
+@media (max-width: 420px) { .curve-status { grid-template-columns: 1fr; } }

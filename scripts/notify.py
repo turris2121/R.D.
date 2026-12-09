@@ -4,6 +4,7 @@
 Env:  TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, DASHBOARD_URL (optional)
       python scripts/notify.py --chat-id   # prints chat ids that messaged the bot
       python scripts/notify.py --dry-run   # prints the message instead of sending
+      python scripts/notify.py --alarm-only  # sends only if a yield-curve alarm appeared today
 """
 from __future__ import annotations
 
@@ -46,10 +47,32 @@ def dias(iso):
     return (dt.date.fromisoformat(iso) - dt.date.fromisoformat(D["today"])).days
 
 
+SHAPE = {"normal": "normal", "flat": "plana", "partly_inverted": "parcialmente invertida",
+         "inverted": "INVERTIDA", "humped": "JOROBADA", "inverted_humped": "INVERTIDA y JOROBADA"}
+
+
+def curve_alarm_lines(only_new: bool = False) -> list[str]:
+    out = []
+    for c in ("MX", "US"):
+        X = (D.get("curve") or {}).get(c)
+        if not X or not X["alarms"] or (only_new and not X.get("new_alarms")):
+            continue
+        why = []
+        if "inverted" in X["alarms"]:
+            why.append(f"10 años − {X['short_label']}: {X['spread_10y_3m']:+.2f}")
+        if "humped" in X["alarms"]:
+            why.append(f"pico en {X['peak_label']}, {X['hump_pp']:.2f} arriba de los extremos")
+        out.append(f"🚨 {FLAG[c]} Curva {SHAPE[X['shape']]} desde {fecha(X['since'])} ({'; '.join(why)})")
+    return out
+
+
 def build() -> str:
     e = lambda x: html.escape(x, quote=False)
     banks = (("🇺🇸 Fed", D["fed"]), ("🇲🇽 Banxico", D["banxico"]))
-    lines = [f"<b>Visión del futuro · {fecha(D['today'])}</b>", "", "<b>1) Posible fecha de cambio</b>"]
+    lines = [f"<b>Visión del futuro · {fecha(D['today'])}</b>"]
+    if curve_alarm_lines():
+        lines += [""] + curve_alarm_lines()
+    lines += ["", "<b>1) Posible fecha de cambio</b>"]
     for name, B in banks:
         n = B["next_meeting"]
         lines.append(f"{name}: {fecha(n, True)} (en {dias(n)} días)" if n else f"{name}: s/d")
@@ -67,6 +90,10 @@ def build() -> str:
     lines += ["", "<b>3) Tasa actual</b>  🇲🇽 vs 🇺🇸"]
     for t in D["tasa_actual"]:
         lines.append(f"{t['label']}: <b>{val(t['mx'])}</b> vs <b>{val(t['us'])}</b>")
+    for c in ("MX", "US"):
+        X = (D.get("curve") or {}).get(c)
+        if X:
+            lines.append(f"{FLAG[c]} Curva {SHAPE[X['shape']]} (10a − 3m {X['spread_10y_3m']:+.2f})")
 
     fx, efx = D.get("fx"), D.get("election_fx")
     lines += ["", "<b>4) Probabilidad tipo de cambio</b>"]
@@ -95,7 +122,17 @@ def main() -> int:
                  u["message"]["chat"].get("title") for u in r.get("result", []) if "message" in u}
         print(chats or "Aún no hay mensajes. Escríbele cualquier cosa a tu bot en Telegram y vuelve a correr esto.")
         return 0
-    msg = build()
+    if "--alarm-only" in sys.argv:
+        new = curve_alarm_lines(only_new=True)
+        if not new:
+            print("Sin alarmas nuevas de curva; no se envía nada")
+            return 0
+        msg = "\n".join([f"<b>Visión del futuro · alarma de curva</b>", ""] + new)
+        url = os.environ.get("DASHBOARD_URL")
+        if url:
+            msg += f'\n\n<a href="{html.escape(url, quote=False)}#s3">Ver la curva</a>'
+    else:
+        msg = build()
     if "--dry-run" in sys.argv:
         print(msg)
         return 0

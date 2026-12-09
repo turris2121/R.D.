@@ -35,12 +35,13 @@ function render(D) {
   ];
   renderDates(D, banks);
   renderOdds(D, banks);
+  renderCurve(D);
   renderTasa(D);
   renderFxElections(D);
   renderFx(D);
   renderChart(D);
   let lastW = $("chart").clientWidth;
-  addEventListener("resize", () => { const w = $("chart").clientWidth; if (Math.abs(w - lastW) > 30) { lastW = w; renderChart(D); } });
+  addEventListener("resize", () => { const w = $("chart").clientWidth; if (Math.abs(w - lastW) > 30) { lastW = w; renderChart(D); renderCurveChart(D); } });
   renderOtras(D);
 }
 
@@ -94,6 +95,74 @@ function renderOdds(D, banks) {
       <p class="muted small">Movimiento implícito ${o.implied_move_bp >= 0 ? "+" : ""}${(o.implied_move_bp / 100).toFixed(2)} puntos según el ${b.instrument(o)} (${pct(o.instrument_yield)}, ${short(o.instrument_date)}).${o.p_50bp > 0.005 ? " El mercado descuenta más de un movimiento de 0.25." : ""}</p>
     </div>`;
   }).join("");
+}
+
+// ------------------------------------------------------ 3a. Forma de la curva ----
+const SHAPE = {
+  normal: { t: "Normal", d: "los plazos largos pagan más que los cortos" },
+  flat: { t: "Plana", d: "casi no hay diferencia entre corto y largo plazo" },
+  partly_inverted: { t: "Parcialmente invertida", d: "10 años rinde menos que 2 años" },
+  inverted: { t: "Invertida", d: "10 años rinde menos que 3 meses" },
+  humped: { t: "Jorobada", d: "los plazos medios rinden más que los cortos y los largos" },
+  inverted_humped: { t: "Invertida y jorobada", d: "joroba en plazos medios y 10 años por debajo de 3 meses" },
+};
+const CURVES = [{ c: "MX", flag: "🇲🇽", name: "México", cls: "mx" }, { c: "US", flag: "🇺🇸", name: "EE. UU.", cls: "us" }];
+const sp = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+
+function renderCurve(D) {
+  const C = D.curve;
+  if (!C) { $("curve-status").innerHTML = ""; return; }
+  const items = CURVES.filter((k) => C[k.c]).map((k) => ({ ...k, X: C[k.c] }));
+  const alarmed = items.filter((k) => k.X.alarms.length);
+  const why = (X) => [
+    X.alarms.includes("inverted") ? `10 años − ${X.short_label}: <b>${sp(X.spread_10y_3m)}</b>` : "",
+    X.alarms.includes("humped") ? `pico en ${X.peak_label}, <b>${X.hump_pp.toFixed(2)}</b> arriba de los extremos` : "",
+  ].filter(Boolean).join(" · ");
+  $("curve-alert").innerHTML = alarmed.length ? `<div class="alarm-box" role="alert">
+      <b>🚨 Alarma de curva de tasas</b>
+      <ul>${alarmed.map((k) => `<li>${k.flag} ${k.name}: curva <b>${SHAPE[k.X.shape].t.toLowerCase()}</b> desde ${short(k.X.since)} (${why(k.X)}). <a href="#s3">Ver curva</a></li>`).join("")}</ul>
+    </div>` : "";
+  $("curve-status").innerHTML = items.map((k) => {
+    const X = k.X, on = X.alarms.length > 0;
+    return `<div class="cstat ${on ? "on" : ""}">
+      <div class="row-between"><span class="who">${k.flag} ${k.name}</span><span class="shape-chip ${on ? "alarm" : X.shape === "normal" ? "ok" : "meh"}">${on ? "🚨 " : ""}${SHAPE[X.shape].t}</span></div>
+      <div class="muted small">${SHAPE[X.shape].d}</div>
+      <div class="small cspreads">10a − 3m <b>${sp(X.spread_10y_3m)}</b>${X.spread_10y_2y != null ? ` · 10a − 2a <b>${sp(X.spread_10y_2y)}</b>` : ""}</div>
+    </div>`;
+  }).join("");
+  renderCurveChart(D);
+}
+
+function renderCurveChart(D) {
+  const C = D.curve;
+  if (!C) return;
+  const series = CURVES.filter((k) => C[k.c] && C[k.c].points.length).map((k) => ({ ...k, pts: C[k.c].points }));
+  if (!series.length) { $("curve").innerHTML = ""; return; }
+  const labels = D.tasa_actual.map((t) => t.label);
+  const tick = (l) => l.replace(" meses", "m").replace(" mes", "m").replace(" años", "a").replace(" año", "a");
+  const W = Math.max(300, $("curve").clientWidth || 700), narrow = W < 600;
+  const Ht = narrow ? 200 : 240, m = { t: 14, r: narrow ? 70 : 90, b: 26, l: 34 };
+  const all = series.flatMap((s) => s.pts.map((p) => p.value));
+  const yMin = Math.floor(Math.min(...all) - 0.25), yMax = Math.ceil(Math.max(...all) + 0.25);
+  const x = (l) => m.l + (labels.indexOf(l) / (labels.length - 1)) * (W - m.l - m.r);
+  const y = (v) => m.t + (1 - (v - yMin) / (yMax - yMin)) * (Ht - m.t - m.b);
+  let g = "";
+  const yStep = yMax - yMin > 8 ? 2 : 1;
+  for (let v = yMin; v <= yMax; v += yStep) g += `<line class="gridline" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`;
+  labels.forEach((l) => { g += `<text x="${x(l)}" y="${Ht - 6}" text-anchor="middle">${tick(l)}</text>`; });
+  const lines = series.map((s) => {
+    const X = C[s.c], on = X.alarms.length > 0;
+    const d = s.pts.map((p, i) => `${i ? "L" : "M"}${x(p.label).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+    const dots = s.pts.map((p) => `<circle cx="${x(p.label)}" cy="${y(p.value)}" r="3.5" fill="var(--${s.cls})" stroke="var(--surface)" stroke-width="1.5"><title>${s.name} ${p.label}: ${p.value.toFixed(2)}% (${short(p.date)})</title></circle>`).join("");
+    const peak = X.alarms.includes("humped") && X.peak_label ? s.pts.find((p) => p.label === X.peak_label) : null;
+    const ring = peak ? `<circle cx="${x(peak.label)}" cy="${y(peak.value)}" r="8" fill="none" stroke="var(--alarm)" stroke-width="2"/>` : "";
+    return `<path class="line ${on ? "alarm-line" : ""}" stroke="var(--${s.cls})" d="${d}"/>${dots}${ring}`;
+  }).join("");
+  const ends = series.map((s) => ({ s, v: s.pts.at(-1).value, yy: y(s.pts.at(-1).value) })).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 16) ends[i].yy = ends[i - 1].yy + 16;
+  const lbls = ends.map((e) => `<text class="lbl" x="${x(e.s.pts.at(-1).label) + 9}" y="${e.yy + 4}">${e.s.flag} ${e.v.toFixed(2)}%</text>`).join("");
+  $("curve").innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Curva de rendimientos actual de México y EE. UU., de 1 mes a 10 años"><g class="axis">${g}</g>${lines}${lbls}</svg>`;
+  $("curve-legend").innerHTML = series.map((s) => `<span><span class="dot ${s.cls}"></span>${s.name}</span>`).join("") + `<span class="muted">Curva actual, 1 mes a 10 años</span>`;
 }
 
 // ------------------------------------------------------------- 3. Tasa actual ----

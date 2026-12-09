@@ -51,18 +51,19 @@ jobs:
             git push
           fi
 
-      - name: Send Telegram summary (Mondays, or when asked)
-        if: ${{ inputs.notify || (github.event_name == 'schedule' && github.event.schedule == '0 13 * * *') }}
+      - name: Send Telegram summary (Mondays, or when asked; curve alarms any day)
+        if: ${{ inputs.notify || github.event_name == 'schedule' || github.event_name == 'push' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           FORCE: ${{ inputs.notify }}
+          EVENT: ${{ github.event_name }}
         run: |
-          if [ "$FORCE" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
+          if [ "$FORCE" = "true" ] || { [ "$EVENT" = "schedule" ] && [ "$(date -u +%u)" = "1" ]; }; then
             python scripts/notify.py
           else
-            echo "Not Monday; no notification"
+            python scripts/notify.py --alarm-only
           fi
 
       - uses: actions/configure-pages@v5

@@ -127,5 +127,11 @@
       "2022-11-08",
       "2024-11-05"
     ]
+  },
+  "curve": {
+    "invert_tol_pp": 0.0,
+    "hump_pp": 0.1,
+    "flat_pp": 0.25,
+    "_help": "Alarma de la curva (en puntos porcentuales). Invertida: 10 años por debajo de 3 meses por más de invert_tol_pp. Jorobada: el rendimiento más alto entre 6 meses y 5 años supera en hump_pp o más tanto al corto plazo (1-3 meses) como al de 10 años. Plana: 10 años y 3 meses a menos de flat_pp."
   }
 }
