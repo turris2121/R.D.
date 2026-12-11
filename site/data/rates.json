@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-10T14:46+00:00",
- "today": "2026-12-10",
+ "generated": "2026-12-11T14:36+00:00",
+ "today": "2026-12-11",
  "sources_fetched": {
-  "us": "2026-12-10",
-  "banxico": "2026-12-10",
-  "fomc_calendar": "2026-12-10",
-  "banxico_calendar": "2026-12-10"
+  "us": "2026-12-11",
+  "banxico": "2026-12-11",
+  "fomc_calendar": "2026-12-11",
+  "banxico_calendar": "2026-12-11"
  },
  "fed": {
   "upper": {
-   "date": "2026-12-09",
-   "value": 4.0
+   "date": "2026-12-10",
+   "value": 4.25
   },
   "lower": {
-   "date": "2026-12-09",
-   "value": 3.75
+   "date": "2026-12-10",
+   "value": 4.0
   },
   "effr": {
-   "date": "2026-12-09",
-   "value": 3.89
+   "date": "2026-12-10",
+   "value": 4.14
   },
   "meetings": [
    {
@@ -434,18 +434,12 @@
    },
    {
     "date": "2026-12-09",
-    "bp": 0,
-    "rate": 4.0,
-    "action": "hold"
+    "bp": 25,
+    "rate": 4.25,
+    "action": "hike"
    }
   ],
   "changes": [
-   {
-    "date": "2022-12-15",
-    "from": 4.0,
-    "to": 4.5,
-    "bp": 50
-   },
    {
     "date": "2023-02-02",
     "from": 4.5,
@@ -511,36 +505,42 @@
     "from": 3.75,
     "to": 4.0,
     "bp": 25
+   },
+   {
+    "date": "2026-12-10",
+    "from": 4.0,
+    "to": 4.25,
+    "bp": 25
    }
   ],
   "odds": {
    "meeting": "2027-01-27",
-   "days_to_meeting": 48,
+   "days_to_meeting": 47,
    "instrument_days": 91,
-   "instrument_yield": 4.38,
-   "instrument_date": "2026-12-09",
-   "policy_rate": 3.89,
-   "basis": 0.066,
+   "instrument_yield": 4.36,
+   "instrument_date": "2026-12-10",
+   "policy_rate": 4.14,
+   "basis": 0.067,
    "noise_iqr": 0.113,
    "signal": "clear",
-   "excess_bp": 42.4,
+   "excess_bp": 15.3,
    "longer_bills": [
     {
      "days": 182,
-     "excess_bp": 60.7,
+     "excess_bp": 35.7,
      "noise_bp": 6.5
     }
    ],
-   "implied_move_bp": 89.7,
+   "implied_move_bp": 31.6,
    "p_hold": 0.0,
    "p_cut": 0.0,
    "p_hike": 1.0,
-   "p_50bp": 1.0
+   "p_50bp": 0.266
   }
  },
  "banxico": {
   "target": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "value": 6.25
   },
   "meetings": [
@@ -690,7 +690,7 @@
   ],
   "odds": {
    "meeting": "2026-12-17",
-   "days_to_meeting": 7,
+   "days_to_meeting": 6,
    "instrument_days": 28,
    "instrument_yield": 6.2,
    "instrument_date": "2026-12-10",
@@ -711,15 +711,15 @@
      "noise_bp": 10.3
     }
    ],
-   "implied_move_bp": 16.7,
-   "p_hold": 0.333,
+   "implied_move_bp": 15.9,
+   "p_hold": 0.364,
    "p_cut": 0.0,
-   "p_hike": 0.667,
+   "p_hike": 0.636,
    "p_50bp": 0.0
   },
   "usdmxn": {
-   "date": "2026-12-09",
-   "value": 19.759
+   "date": "2026-12-10",
+   "value": 19.8703
   },
   "series_titles": {
    "target": "Tasa objetivo",
@@ -741,97 +741,97 @@
    "us_name": "Fed funds (upper bound)",
    "mx_name": "Banxico target",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.0
+    "date": "2026-12-10",
+    "value": 4.25
    },
    "mx": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "value": 6.25
    },
-   "spread_pp": 2.25,
-   "relative_pct": 56.2
+   "spread_pp": 2.0,
+   "relative_pct": 47.1
   },
   {
    "label": "Overnight",
    "us_name": "Effective fed funds",
    "mx_name": "TIIE de fondeo",
    "us": {
-    "date": "2026-12-09",
-    "value": 3.89
+    "date": "2026-12-10",
+    "value": 4.14
    },
    "mx": {
-    "date": "2026-12-09",
-    "value": 6.22
+    "date": "2026-12-10",
+    "value": 6.25
    },
-   "spread_pp": 2.33,
-   "relative_pct": 59.9
+   "spread_pp": 2.11,
+   "relative_pct": 51.0
   },
   {
    "label": "Overnight (secured)",
    "us_name": "SOFR",
    "mx_name": "TIIE de fondeo",
    "us": {
-    "date": "2026-12-09",
-    "value": 3.91
+    "date": "2026-12-10",
+    "value": 4.15
    },
    "mx": {
-    "date": "2026-12-09",
-    "value": 6.22
+    "date": "2026-12-10",
+    "value": 6.25
    },
-   "spread_pp": 2.31,
-   "relative_pct": 59.1
+   "spread_pp": 2.1,
+   "relative_pct": 50.6
   },
   {
    "label": "~1 month",
    "us_name": "T-bill 1M",
    "mx_name": "CETES 28d",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.3
+    "date": "2026-12-10",
+    "value": 4.29
    },
    "mx": {
     "date": "2026-12-10",
     "value": 6.2
    },
-   "spread_pp": 1.9,
-   "relative_pct": 44.2
+   "spread_pp": 1.91,
+   "relative_pct": 44.5
   },
   {
    "label": "~1 month (interbank)",
    "us_name": "T-bill 1M",
    "mx_name": "TIIE 28d",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.3
+    "date": "2026-12-10",
+    "value": 4.29
    },
    "mx": {
-    "date": "2026-12-10",
-    "value": 6.4544
+    "date": "2026-12-11",
+    "value": 6.4745
    },
-   "spread_pp": 2.15,
-   "relative_pct": 50.1
+   "spread_pp": 2.18,
+   "relative_pct": 50.9
   },
   {
    "label": "3 months",
    "us_name": "T-bill 3M",
    "mx_name": "CETES 91d",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.38
+    "date": "2026-12-10",
+    "value": 4.36
    },
    "mx": {
     "date": "2026-12-10",
     "value": 6.45
    },
-   "spread_pp": 2.07,
-   "relative_pct": 47.3
+   "spread_pp": 2.09,
+   "relative_pct": 47.9
   },
   {
    "label": "6 months",
    "us_name": "T-bill 6M",
    "mx_name": "CETES 182d",
    "us": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "value": 4.54
    },
    "mx": {
@@ -846,7 +846,7 @@
    "us_name": "Treasury 1Y",
    "mx_name": "CETES 364d",
    "us": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "value": 4.7
    },
    "mx": {
@@ -861,7 +861,7 @@
    "us_name": "Treasury 2Y",
    "mx_name": "CETES 728d",
    "us": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "value": 4.78
    },
    "mx": {
@@ -876,15 +876,15 @@
    "us_name": "Treasury 10Y",
    "mx_name": "Bono M 10Y",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.92
+    "date": "2026-12-10",
+    "value": 4.93
    },
    "mx": {
     "date": "2026-11-19",
     "value": 9.28
    },
-   "spread_pp": 4.36,
-   "relative_pct": 88.6
+   "spread_pp": 4.35,
+   "relative_pct": 88.2
   }
  ],
  "tasa_actual": [
@@ -897,8 +897,8 @@
    },
    "us_name": "T-bill 1 mes",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.3
+    "date": "2026-12-10",
+    "value": 4.29
    }
   },
   {
@@ -910,8 +910,8 @@
    },
    "us_name": "T-bill 3 meses",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.38
+    "date": "2026-12-10",
+    "value": 4.36
    }
   },
   {
@@ -923,7 +923,7 @@
    },
    "us_name": "T-bill 6 meses",
    "us": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "value": 4.54
    }
   },
@@ -936,7 +936,7 @@
    },
    "us_name": "Treasury 1 año",
    "us": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "value": 4.7
    }
   },
@@ -949,7 +949,7 @@
    },
    "us_name": "Treasury 2 años",
    "us": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "value": 4.78
    }
   },
@@ -962,7 +962,7 @@
    },
    "us_name": "Treasury 5 años",
    "us": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "value": 4.78
    }
   },
@@ -975,8 +975,8 @@
    },
    "us_name": "Treasury 10 años",
    "us": {
-    "date": "2026-12-09",
-    "value": 4.92
+    "date": "2026-12-10",
+    "value": 4.93
    }
   }
  ],
@@ -1044,53 +1044,53 @@
   "US": {
    "shape": "normal",
    "alarms": [],
-   "spread_10y_3m": 0.54,
-   "spread_10y_2y": 0.14,
+   "spread_10y_3m": 0.57,
+   "spread_10y_2y": 0.15,
    "short_label": "3 meses",
    "peak_label": "2 años",
-   "hump_pp": -0.14,
+   "hump_pp": -0.15,
    "points": [
     {
      "label": "1 mes",
      "years": 0.0833,
-     "value": 4.3,
-     "date": "2026-12-09"
+     "value": 4.29,
+     "date": "2026-12-10"
     },
     {
      "label": "3 meses",
      "years": 0.25,
-     "value": 4.38,
-     "date": "2026-12-09"
+     "value": 4.36,
+     "date": "2026-12-10"
     },
     {
      "label": "6 meses",
      "years": 0.5,
      "value": 4.54,
-     "date": "2026-12-09"
+     "date": "2026-12-10"
     },
     {
      "label": "1 año",
      "years": 1,
      "value": 4.7,
-     "date": "2026-12-09"
+     "date": "2026-12-10"
     },
     {
      "label": "2 años",
      "years": 2,
      "value": 4.78,
-     "date": "2026-12-09"
+     "date": "2026-12-10"
     },
     {
      "label": "5 años",
      "years": 5,
      "value": 4.78,
-     "date": "2026-12-09"
+     "date": "2026-12-10"
     },
     {
      "label": "10 años",
      "years": 10,
-     "value": 4.92,
-     "date": "2026-12-09"
+     "value": 4.93,
+     "date": "2026-12-10"
     }
    ],
    "new_alarms": [],
@@ -1098,53 +1098,53 @@
   }
  },
  "fx": {
-  "spot": 19.759,
-  "spot_date": "2026-12-09",
-  "vol_annual": 8.79,
+  "spot": 19.8703,
+  "spot_date": "2026-12-10",
+  "vol_annual": 8.8,
   "horizons": [
    {
     "label": "1 mes",
     "days": 30,
-    "forward": 19.7902,
+    "forward": 19.9018,
     "forward_pct": 0.16,
     "p_usd_up": 0.52,
     "p_up_5": 0.03,
-    "p_down_5": 0.018,
+    "p_down_5": 0.019,
     "range80": [
-     19.16,
-     20.43
+     19.26,
+     20.55
     ],
     "mx_rate": 6.2,
-    "us_rate": 4.3,
+    "us_rate": 4.29,
     "events": []
    },
    {
     "label": "3 meses",
     "days": 91,
-    "forward": 19.8613,
+    "forward": 19.9741,
     "forward_pct": 0.52,
-    "p_usd_up": 0.538,
+    "p_usd_up": 0.539,
     "p_up_5": 0.155,
     "p_down_5": 0.103,
     "range80": [
-     18.76,
-     20.99
+     18.86,
+     21.11
     ],
     "mx_rate": 6.45,
-    "us_rate": 4.38,
+    "us_rate": 4.36,
     "events": []
    },
    {
     "label": "6 meses",
     "days": 182,
-    "forward": 19.967,
+    "forward": 20.0795,
     "forward_pct": 1.05,
     "p_usd_up": 0.555,
-    "p_up_5": 0.258,
-    "p_down_5": 0.167,
+    "p_up_5": 0.259,
+    "p_down_5": 0.168,
     "range80": [
-     18.41,
-     21.58
+     18.51,
+     21.7
     ],
     "mx_rate": 6.67,
     "us_rate": 4.54,
@@ -1155,14 +1155,14 @@
    {
     "label": "1 año",
     "days": 364,
-    "forward": 20.1748,
+    "forward": 20.2884,
     "forward_pct": 2.1,
     "p_usd_up": 0.577,
-    "p_up_5": 0.358,
-    "p_down_5": 0.218,
+    "p_up_5": 0.359,
+    "p_down_5": 0.219,
     "range80": [
-     17.96,
-     22.49
+     18.06,
+     22.62
     ],
     "mx_rate": 6.88,
     "us_rate": 4.7,
@@ -1241,29 +1241,29 @@
     "name": "Elección intermedia de México",
     "country": "MX",
     "date": "2027-06-06",
-    "days_until": 178,
-    "horizon_days": 188,
-    "forward": 19.97,
+    "days_until": 177,
+    "horizon_days": 187,
+    "forward": 20.08,
     "with_election": {
-     "p_usd_up": 0.532,
+     "p_usd_up": 0.531,
      "p_up_5": 0.311,
      "p_down_5": 0.248,
      "range80": [
-      17.83,
-      22.19
+      17.94,
+      22.31
      ]
     },
     "without_election": {
      "p_usd_up": 0.553,
-     "p_up_5": 0.261,
+     "p_up_5": 0.26,
      "p_down_5": 0.172,
      "range80": [
-      18.38,
-      21.6
+      18.48,
+      21.72
      ]
     },
     "p_big_move": 0.559,
-    "p_big_move_base": 0.433
+    "p_big_move_base": 0.432
    },
    {
     "week": {
@@ -1282,25 +1282,25 @@
     "name": "Elección presidencial de EE. UU.",
     "country": "US",
     "date": "2028-11-07",
-    "days_until": 698,
-    "horizon_days": 708,
-    "forward": 20.87,
+    "days_until": 697,
+    "horizon_days": 707,
+    "forward": 20.98,
     "with_election": {
      "p_usd_up": 0.646,
-     "p_up_5": 0.494,
-     "p_down_5": 0.216,
+     "p_up_5": 0.493,
+     "p_down_5": 0.217,
      "range80": [
-      17.64,
-      24.3
+      17.74,
+      24.44
      ]
     },
     "without_election": {
-     "p_usd_up": 0.65,
+     "p_usd_up": 0.649,
      "p_up_5": 0.494,
      "p_down_5": 0.211,
      "range80": [
-      17.7,
-      24.23
+      17.8,
+      24.37
      ]
     },
     "p_big_move": 0.71,
@@ -1323,29 +1323,29 @@
     "name": "Elección presidencial de México",
     "country": "MX",
     "date": "2030-06-02",
-    "days_until": 1270,
-    "horizon_days": 1280,
-    "forward": 22.4,
+    "days_until": 1269,
+    "horizon_days": 1279,
+    "forward": 22.52,
     "with_election": {
      "p_usd_up": 0.736,
      "p_up_5": 0.637,
-     "p_down_5": 0.177,
+     "p_down_5": 0.178,
      "range80": [
-      17.64,
-      27.58
+      17.74,
+      27.74
      ]
     },
     "without_election": {
      "p_usd_up": 0.751,
-     "p_up_5": 0.649,
+     "p_up_5": 0.648,
      "p_down_5": 0.161,
      "range80": [
-      17.89,
-      27.28
+      17.99,
+      27.44
      ]
     },
-    "p_big_move": 0.814,
-    "p_big_move_base": 0.81
+    "p_big_move": 0.815,
+    "p_big_move_base": 0.809
    },
    {
     "week": {
@@ -1364,29 +1364,29 @@
     "name": "Elección intermedia de EE. UU.",
     "country": "US",
     "date": "2030-11-05",
-    "days_until": 1426,
-    "horizon_days": 1436,
-    "forward": 22.74,
+    "days_until": 1425,
+    "horizon_days": 1435,
+    "forward": 22.87,
     "with_election": {
      "p_usd_up": 0.761,
      "p_up_5": 0.667,
-     "p_down_5": 0.158,
+     "p_down_5": 0.159,
      "range80": [
-      17.87,
-      28.06
+      17.96,
+      28.22
      ]
     },
     "without_election": {
-     "p_usd_up": 0.764,
-     "p_up_5": 0.67,
+     "p_usd_up": 0.763,
+     "p_up_5": 0.669,
      "p_down_5": 0.156,
      "range80": [
-      17.91,
-      28.0
+      18.01,
+      28.16
      ]
     },
-    "p_big_move": 0.825,
-    "p_big_move_base": 0.826
+    "p_big_move": 0.826,
+    "p_big_move_base": 0.825
    }
   ]
  },
@@ -1398,7 +1398,7 @@
    "date": "2027-06-06",
    "detail": "Se renuevan las 500 diputaciones federales y unos 19,600 cargos locales",
    "source": "https://politica.expansion.mx/mexico/2026/09/11/elecciones-mexico-2027-que-se-vota-fechas-clave-ine",
-   "days_until": 178
+   "days_until": 177
   },
   {
    "id": "us_pres_2028",
@@ -1407,7 +1407,7 @@
    "date": "2028-11-07",
    "detail": "Presidencia, los 435 escaños de la Cámara y 34 del Senado",
    "source": "https://www.usa.gov/when-to-vote",
-   "days_until": 698
+   "days_until": 697
   },
   {
    "id": "mx_pres_2030",
@@ -1416,7 +1416,7 @@
    "date": "2030-06-02",
    "detail": "Presidencia (sexenio) y Congreso; primer domingo de junio",
    "source": "https://www.ine.mx",
-   "days_until": 1270
+   "days_until": 1269
   },
   {
    "id": "us_mid_2030",
@@ -1425,7 +1425,7 @@
    "date": "2030-11-05",
    "detail": "Los 435 escaños de la Cámara y un tercio del Senado. La anterior fue el 3 nov 2026",
    "source": "https://www.usa.gov/when-to-vote",
-   "days_until": 1426
+   "days_until": 1425
   }
  ],
  "history": {
@@ -1483,8 +1483,8 @@
     4.0
    ],
    [
-    "2026-12-09",
-    4.0
+    "2026-12-10",
+    4.25
    ]
   ],
   "fed_lower": [
@@ -1541,13 +1541,13 @@
     3.75
    ],
    [
-    "2026-12-09",
-    3.75
+    "2026-12-10",
+    4.0
    ]
   ],
   "banxico_target": [
    [
-    "2022-12-11",
+    "2022-12-12",
     10.0
    ],
    [
@@ -1627,7 +1627,7 @@
     6.25
    ],
    [
-    "2026-12-10",
+    "2026-12-11",
     6.25
    ]
   ]
